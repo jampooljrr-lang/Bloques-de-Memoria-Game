@@ -1,0 +1,166 @@
+.game-view, .board-preview {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-background-color: #ffffff;
+}
+
+.game-view {
+    -fx-background-radius: 13;
+    -fx-border-color: #dddddd;
+    -fx-border-radius: 13;
+}
+
+.game-view .label {
+    -fx-text-fill: #252525;
+}
+
+.game-header {
+    -fx-padding: 21 24 18 24;
+}
+
+.game-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.game-toolbar .button, .game-toolbar .combo-box {
+    -fx-pref-height: 45px;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: #dddddd;
+    -fx-border-radius: 7;
+}
+
+.game-toolbar .button {
+    -fx-padding: 0 13;
+    -fx-text-fill: #252525;
+    -fx-cursor: hand;
+}
+
+.game-toolbar .button:hover, .game-toolbar .combo-box:hover {
+    -fx-background-color: #f5f1f4;
+}
+
+.game-toolbar .button:focused, .game-toolbar .combo-box:focused {
+    -fx-border-color: #a01842;
+}
+
+.game-toolbar .primary-action {
+    -fx-background-color: #a01842;
+    -fx-border-color: #a01842;
+    -fx-text-fill: #ffffff;
+}
+
+.game-toolbar .primary-action:hover {
+    -fx-background-color: #891439;
+    -fx-border-color: #891439;
+}
+
+.game-toolbar .primary-action:focused {
+    -fx-border-color: #5e0e27;
+}
+
+.game-toolbar .button:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e8e4e6;
+    -fx-text-fill: #757575;
+}
+
+.game-toolbar .combo-box .list-cell {
+    -fx-text-fill: #252525;
+}
+
+.game-toolbar .combo-box .arrow {
+    -fx-background-color: #757575;
+}
+
+.game-toolbar .combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dddddd;
+    -fx-fixed-cell-size: 32px;
+}
+
+.game-toolbar .combo-box-popup .list-cell:filled:hover,
+.game-toolbar .combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #f5f1f4;
+    -fx-text-fill: #252525;
+}
+
+.header-divider .line {
+    -fx-border-color: #dddddd;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-insets: 0;
+}
+
+.game-status {
+    -fx-padding: 10 12;
+    -fx-background-color: #f5f1f4;
+    -fx-background-radius: 7;
+}
+
+.game-view .game-message {
+    -fx-text-fill: #757575;
+}
+
+.game-legend {
+    -fx-padding: 10 24 20 24;
+    -fx-font-size: 13px;
+}
+
+.legend-symbol {
+    -fx-alignment: center;
+    -fx-min-width: 23px;
+    -fx-min-height: 23px;
+    -fx-background-radius: 4;
+}
+
+.memory-block {
+    -fx-alignment: center;
+    -fx-padding: 0;
+    -fx-min-width: 54px;
+    -fx-min-height: 34px;
+    -fx-pref-width: 94px;
+    -fx-pref-height: 78px;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: #dddddd;
+    -fx-border-radius: 7;
+}
+
+.block-hidden {
+    -fx-background-color: #f5f1f4;
+}
+
+.block-flipped {
+    -fx-background-color: #fce6ed;
+}
+
+.block-matched {
+    -fx-background-color: #e0f2ec;
+}
+
+.game-view .block-hidden, .memory-block.block-hidden {
+    -fx-text-fill: #757575;
+}
+
+.game-view .block-flipped, .memory-block.block-flipped {
+    -fx-text-fill: #a01842;
+}
+
+.memory-block.block-flipped {
+    -fx-border-color: #a01842;
+}
+
+.game-view .block-matched, .memory-block.block-matched {
+    -fx-text-fill: #252525;
+}
+
+.match-mark {
+    -fx-padding: 2 5 0 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #252525;
+}
