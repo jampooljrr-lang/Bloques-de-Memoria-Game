@@ -1,5 +1,6 @@
 package com.univalle.bloquesdememoria.controller;
 
+import com.univalle.bloquesdememoria.model.ArchivoPartida;
 import com.univalle.bloquesdememoria.model.Bloque;
 import com.univalle.bloquesdememoria.model.EstadoBloque;
 import com.univalle.bloquesdememoria.model.Nivel;
@@ -15,13 +16,18 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Duration;
 
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.ObjectStreamException;
 import java.net.URL;
+import java.nio.file.NoSuchFileException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public class HelloController {
     private static final String CARPETA_LOGOS = "/com/univalle/bloquesdememoria/view/img/";
+    private static final String MENSAJE_FALLO = "Los bloques son distintos.";
 
     @FXML
     private ComboBox<String> difficultyComboBox;
@@ -43,6 +49,7 @@ public class HelloController {
     private GridPane boardGridPane;
 
     private final PauseTransition pausaFallo = new PauseTransition(Duration.seconds(1));
+    private final ArchivoPartida archivoPartida = new ArchivoPartida();
     private final Map<String, Image> logos = new HashMap<>();
     private Partida partida;
     private Button[][] botones;
@@ -50,12 +57,17 @@ public class HelloController {
     @FXML
     private void initialize() {
         newGameButton.setOnAction(evento -> iniciarPartida());
-        saveGameButton.setDisable(true);
-        loadGameButton.setDisable(true);
+        saveGameButton.setOnAction(evento -> guardarPartida());
+        loadGameButton.setOnAction(evento -> continuarPartida());
+        actualizarBotonGuardar();
+        loadGameButton.setDisable(false);
         pausaFallo.setOnFinished(evento -> {
             partida.ocultarBloquesPendientes();
             actualizarTablero();
-            messageLabel.setText("Selecciona otro bloque.");
+            actualizarBotonGuardar();
+            if (MENSAJE_FALLO.equals(messageLabel.getText())) {
+                messageLabel.setText("Selecciona otro bloque.");
+            }
         });
     }
 
@@ -73,13 +85,51 @@ public class HelloController {
             default -> throw new IllegalArgumentException("Nivel desconocido: " + opcion);
         };
 
+        mostrarPartida(new Partida(nivel), "Selecciona el primer bloque.");
+    }
+
+    private void mostrarPartida(Partida nuevaPartida, String mensaje) {
         pausaFallo.stop();
-        partida = new Partida(nivel);
+        partida = nuevaPartida;
+        Nivel nivel = partida.getNivel();
+        String opcion = switch (nivel) {
+            case FACIL -> "Fácil";
+            case INTERMEDIO -> "Intermedio";
+            case AVANZADO -> "Avanzado";
+        };
+        difficultyComboBox.setValue(opcion);
         crearTablero(nivel);
         actualizarTablero();
         currentLevelLabel.setText("Nivel actual · " + opcion);
         actualizarContadores();
-        messageLabel.setText("Selecciona el primer bloque.");
+        actualizarBotonGuardar();
+        messageLabel.setText(mensaje);
+    }
+
+    private void guardarPartida() {
+        try {
+            archivoPartida.guardar(partida);
+            messageLabel.setText("Partida guardada.");
+        } catch (IOException error) {
+            messageLabel.setText("No se pudo guardar la partida.");
+        }
+    }
+
+    private void continuarPartida() {
+        try {
+            Partida recuperada = archivoPartida.cargar();
+            mostrarPartida(recuperada, "Partida recuperada. Selecciona el primer bloque.");
+        } catch (NoSuchFileException error) {
+            messageLabel.setText("No hay una partida guardada");
+        } catch (ObjectStreamException | EOFException | ClassNotFoundException | IllegalArgumentException error) {
+            messageLabel.setText("La partida guardada es inválida o está dañada.");
+        } catch (IOException error) {
+            messageLabel.setText("No se pudo leer la partida guardada.");
+        }
+    }
+
+    private void actualizarBotonGuardar() {
+        saveGameButton.setDisable(partida == null || !partida.puedeGuardar());
     }
 
     private void crearTablero(Nivel nivel) {
@@ -106,11 +156,12 @@ public class HelloController {
 
         actualizarTablero();
         actualizarContadores();
+        actualizarBotonGuardar();
 
         if (partida.estaTerminada()) {
             messageLabel.setText("¡Ganaste! Encontraste todas las parejas en " + partida.getIntentos() + " intentos.");
         } else if (partida.hayFalloPendiente()) {
-            messageLabel.setText("Los bloques son distintos.");
+            messageLabel.setText(MENSAJE_FALLO);
             pausaFallo.playFromStart();
         } else if (partida.getBloque(fila, columna).getEstado() == EstadoBloque.VOLTEADO) {
             messageLabel.setText("Selecciona el segundo bloque.");
